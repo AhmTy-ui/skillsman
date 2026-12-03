@@ -1,0 +1,18 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $this->call(CategorySeeder::class);
+
+        // Demo marketplace accounts exist only on developer machines, never staging/production.
+        if (app()->environment('local')) {
+            $this->call(DemoMarketplaceSeeder::class);
+        }
+    }
+}
